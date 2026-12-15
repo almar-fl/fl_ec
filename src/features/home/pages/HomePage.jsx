@@ -45,8 +45,8 @@ export default function HomePage() {
                 <HeroCarousel slides={data.hero} />
             </div>
 
-            {/* ---------- Announcements + Birthdays (same ending height) ---------- */}
-            <div className="grid grid-cols-1 items-stretch gap-5 md:gap-7 lg:grid-cols-2">
+            {/* ---------- Announcements + Birthdays (1.3fr / 0.7fr Figma split) ---------- */}
+            <div className="grid grid-cols-1 items-stretch gap-5 md:gap-7 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
                 <AnnouncementsSection items={data.announcements} />
                 <BirthdaysSection people={data.birthdays} />
             </div>

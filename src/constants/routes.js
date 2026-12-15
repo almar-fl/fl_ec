@@ -11,6 +11,9 @@ export const ROUTES = Object.freeze({
     HOME: "/",
     ANNOUNCEMENTS: "/Announcements",
     BIRTHDAYS: "/Birthdays",
+    EVENTS: "/Events",
+    ORG_CHART: "/OrgChart",
+    DIRECTORY: "/Directory",
     TALENT_DEVELOPMENT: "/TalentDevelopment",
 
     // HR Services group
@@ -24,6 +27,21 @@ export const ROUTES = Object.freeze({
     CODE_OF_CONDUCT: "/CodeOfConduct",
     CAREERS: "/Careers",
     OUR_LEADERS: "/OurLeaders",
+
+    // Design System & Component Library
+    DESIGN_SYSTEM: "/DesignSystem",
+    COMPONENTS: "/Components",
+
+    // Admin Portal
+    ADMIN: "/Admin",
+    ADMIN_HERO_BANNER: "/Admin/HeroBanner",
+    ADMIN_EVENTS: "/Admin/Events",
+    ADMIN_ANNOUNCEMENTS: "/Admin/Announcements",
+    ADMIN_DIRECTORY: "/Admin/Directory",
+    ADMIN_BIRTHDAYS: "/Admin/Birthdays",
+    ADMIN_POLICIES: "/Admin/Policies",
+    ADMIN_FORMS: "/Admin/Forms",
+    ADMIN_ROOM_BOOKING: "/Admin/RoomBooking",
 
     PROFILE: "/Profile",
     LOGIN: "/Login",
