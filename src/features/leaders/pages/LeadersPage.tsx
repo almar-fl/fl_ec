@@ -35,6 +35,7 @@ import { Crown } from "lucide-react";
 import PageHeader from "@/components/layout/PageHeader";
 import LEADERS from "@/data/leaders.data.json";
 import OrgChart from "../components/OrgChart";
+import EmployeeListSection from "../components/EmployeeListSection";
 import { LEADERS_ACCENT } from "../config/leaders.config";
 import { useLeadersTree } from "../hooks/useLeadersTree";
 import { pluralize } from "../utils/leaders.utils";
@@ -69,6 +70,8 @@ export default function LeadersPage() {
             />
 
             <OrgChart roots={roots} />
+
+            <EmployeeListSection />
         </div>
     );
 }

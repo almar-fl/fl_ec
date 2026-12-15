@@ -1,15 +1,13 @@
-import { Menu, ShieldCheck } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Menu } from "lucide-react";
 import { Button } from "@/components";
 import { APP_CONFIG } from "@/config/app.config";
-import { ROUTES } from "@/constants/routes";
 import alexcyLogo from "@/assets/images/Alexcy Logo.png";
 import NotificationMenu from "@/features/notifications/components/NotificationMenu";
 
 /**
  * Fixed top bar (white, with a soft shadow and no border).
  */
-export default function TopBar({ onMenuClick }) {
+export default function TopBar({ onMenuClick }: { onMenuClick?: () => void }) {
     return (
         <header
             className="fixed left-0 right-0 top-0 z-20 flex h-(--topbar-height) items-center justify-between gap-3 bg-white px-4 sm:px-6 lg:left-(--sidebar-width)"
@@ -44,15 +42,8 @@ export default function TopBar({ onMenuClick }) {
                 </span>
             </div>
 
-            {/* --- Right: Admin shortcut + notifications --- */}
-            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-                <Link
-                    to={ROUTES.ADMIN}
-                    className="clickable-grow hidden items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white shadow-sm hover:bg-slate-800 sm:inline-flex"
-                >
-                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-                    Admin Panel
-                </Link>
+            {/* --- Right: notifications bell --- */}
+            <div className="flex shrink-0 items-center gap-3">
                 <NotificationMenu />
             </div>
         </header>
