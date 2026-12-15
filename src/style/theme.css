@@ -1,0 +1,712 @@
+/* Brand palette */
+@theme {
+    --color-brand-50: #ecfdf5;
+    --color-brand-100: #d1fae5;
+    --color-brand-300: #6ee7b7;
+    --color-brand-500: #10b981;
+    --color-brand-600: #059669;
+    --color-brand-700: #047857;
+}
+
+/*
+ * Fixed layout sizes. Change them here and the sidebar, top bar and page
+ * offset all follow (used as w-(--sidebar-width), h-(--topbar-height), etc.).
+ * The top bar is shorter on small screens (below 1024px).
+ */
+:root {
+    --sidebar-width: 300px;
+    --topbar-height: 64px;
+
+    --content-scale: 0.8;
+
+    /* ---------- Page content + card tokens ----------
+   To change the content width, edit --content-max-width.
+   To change how round or soft all cards are, edit --card-radius / --card-shadow. */
+    --content-max-width: 1210px;
+    --card-radius: 24px;
+    --card-shadow:
+        0 10px 32px rgba(16, 185, 129, 0.18),
+        0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --topbar-height: 80px;
+    }
+}
+
+/*
+ * Sidebar as an off-canvas drawer on small screens (below 1024px):
+ *  - closed: pushed off the left edge
+ *  - open:   set data-open="true" on the element to slide it in
+ * From 1024px up the sidebar is always visible and this has no effect.
+ * To change the breakpoint, edit both 1024px values (here and in
+ * hooks/useMobileSidebar.js, plus the "lg:" classes in the layout files).
+ */
+@utility sidebar-drawer {
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &[data-open="true"] {
+        transform: translateX(0);
+    }
+
+    @media (min-width: 1024px) {
+        transform: none;
+    }
+}
+
+/*
+ * Hides the scrollbar but keeps scrolling working (wheel, touch, keyboard).
+ * Used by the sidebar menu together with the scroll fades.
+ */
+@utility scrollbar-hidden {
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* old Edge */
+
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Edge, Safari */
+    }
+}
+
+/*
+ * Hover/press animations for clickable elements. Pick ONE per element:
+ *
+ *  clickable-slide  for cards and sidebar menus / sub-menus:
+ *                   hover = moves slightly to the right, back on leave.
+ *  clickable-grow   for buttons and icon buttons (e.g. the notification bell):
+ *                   hover = slightly bigger, back to normal on leave.
+ *
+ * Both: pressing makes the element slightly smaller (--press: 0.97);
+ * releasing returns it to its normal size.
+ *
+ * How it works: each element has a single `transform` built from two
+ * variables (--hover-x / --hover-scale and --press). Hover and press only
+ * change the variables, so they combine instead of overriding each other.
+ */
+@utility clickable-slide {
+    --hover-x: 0px;
+    --press: 1;
+    transform: translateX(var(--hover-x)) scale(var(--press));
+    transition-property: transform, background-color, color, box-shadow;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+
+    /* Hover only on devices that really hover (no sticky hover on touch).
+     To change the distance, edit the 4px. */
+    @media (hover: hover) {
+        &:hover:not(:disabled) {
+            --hover-x: 4px;
+        }
+    }
+
+    &:active:not(:disabled) {
+        --press: 0.97;
+    }
+}
+
+@utility clickable-grow {
+    --hover-scale: 1;
+    --press: 1;
+    transform: scale(calc(var(--hover-scale) * var(--press)));
+    transition-property: transform, background-color, color, box-shadow;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+
+    /* To make it bigger or smaller, edit 1.03 (1 = no change). */
+    @media (hover: hover) {
+        &:hover:not(:disabled) {
+            --hover-scale: 1.03;
+        }
+    }
+
+    &:active:not(:disabled) {
+        --press: 0.97;
+    }
+}
+
+/*
+ * card-grow : the softer grow for big surfaces (cards). Same idea as
+ *             clickable-grow, but a smaller hover scale because wide cards
+ *             move a lot more pixels. Buttons keep clickable-grow (1.03).
+ * To make cards grow more or less, edit 1.015 (1 = no change).
+ */
+@utility card-grow {
+    --hover-scale: 1;
+    --press: 1;
+    transform: scale(calc(var(--hover-scale) * var(--press)));
+    transition-property: transform, background-color, color, box-shadow;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+
+    @media (hover: hover) {
+        &:hover:not(:disabled) {
+            --hover-scale: 1.015;
+        }
+    }
+
+    &:active:not(:disabled) {
+        --press: 0.985;
+    }
+}
+
+/*
+ * Tilt animation for the icon on status pages (Coming Soon / Not Found):
+ * 0deg -> 10deg -> 0deg, forever. To change the angle, edit the 10deg;
+ * to change the speed, edit the 1.6s (one full back-and-forth; it was 2s,
+ * so it is now a little faster).
+ */
+@keyframes tilt-loop {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(10deg);
+    }
+}
+
+@utility tilt-loop {
+    animation: tilt-loop 1.8s ease-in-out infinite;
+
+    /* Respect users who turned animations off in their system settings */
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+/* ---------- Live flicker ----------
+   Used by the "● Live" label (BirthdaysSection). Quick irregular blinks, like a broadcast light.
+   To change the speed, edit 1.8s. To change how dim it gets, edit the opacity values. */
+@keyframes live-flicker {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    8% {
+        opacity: 0.3;
+    }
+
+    12% {
+        opacity: 1;
+    }
+
+    45% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.2;
+    }
+
+    54% {
+        opacity: 1;
+    }
+
+    58% {
+        opacity: 0.5;
+    }
+
+    62% {
+        opacity: 1;
+    }
+}
+
+.live-flicker {
+    animation: live-flicker 1.8s linear infinite;
+}
+
+/* Respect users who turn animations off in their OS */
+@media (prefers-reduced-motion: reduce) {
+    .live-flicker {
+        animation: none;
+    }
+}
+
+/* ---------- Pulse loop ----------
+   Grows, then shrinks, forever. Used by the popup's corner circle and by the
+   "October Celebrant" / "Welcome Aboard!" boxes.
+   To change the speed, set --pulse-duration on the element (default 3s = 1.5s grow + 1.5s shrink).
+   To change how big it grows, set --pulse-scale on the element (default 1.05). */
+@keyframes pulse-loop {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(var(--pulse-scale, 1.05));
+    }
+}
+
+@utility pulse-loop {
+    animation: pulse-loop var(--pulse-duration, 3s) ease-in-out infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+/* ---------- Fade in ----------
+   Used when a view appears (Idea Box form and "Thanks" view).
+   To change the speed, edit 400ms. */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@utility fade-in {
+    animation: fade-in 400ms ease-out both;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+/* ---------- Pop in ----------
+   The check icon pops out: starts at nothing, overshoots a little, settles at normal size.
+   To make the pop bigger or smaller, edit 1.25. To change the speed, edit 500ms. */
+@keyframes pop-in {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(1.25);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@utility pop-in {
+    animation: pop-in 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 150ms both;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+/* ------------------------------------------------------------
+ * hover-lift : non-clickable cards. Moves up 4px on hover and
+ *              returns when the pointer leaves. No press effect.
+ * To change the distance, edit translateY(-4px).
+ * ---------------------------------------------------------- */
+.hover-lift {
+    transition: transform 200ms ease-out;
+}
+
+@media (hover: hover) {
+    .hover-lift:hover {
+        transform: translateY(-4px);
+    }
+}
+
+/* ------------------------------------------------------------
+ * tab-pop : content that "pops" up into place when a tab changes.
+ * Starts lower and slightly small, slightly overshoots, then settles.
+ * Re-triggered by giving the element a new `key` (see BirthdaysPage).
+ * To change speed, edit 420ms. To change distance, edit translateY(18px).
+ * ---------------------------------------------------------- */
+@keyframes tab-pop {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.tab-pop {
+    animation: tab-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tab-pop {
+        animation: none;
+    }
+
+    .hover-lift {
+        transition: none;
+    }
+}
+
+/* ============================================================
+ * CAREERS PAGE ANIMATIONS
+ * Used only by features/careers. Each one says what to edit.
+ * ========================================================== */
+
+/* ---------- Float loop ----------
+   The Careers header icon goes up and down continuously.
+   To change the height, edit -8px. To change the speed, set
+   --float-duration on the element (default 2.4s = one full up + down). */
+@keyframes float-loop {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@utility float-loop {
+    animation: float-loop var(--float-duration, 2.4s) ease-in-out infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+/* ---------- Domino pop ----------
+   When the filters change, cards pop up into their place one after
+   another, left to right, like dominoes.
+   Each card sets --domino-index (0, 1, 2...) and gets a delay from it.
+   To make it faster/slower, edit 320ms (pop) or 55ms (gap between cards).
+   Uses `backwards` (not `both`) so hover scaling still works afterwards. */
+@keyframes domino-pop {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@utility domino-pop {
+    animation: domino-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-delay: calc(var(--domino-index, 0) * 55ms);
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+/* ---------- Modal pop ----------
+   The job pop-up pops out when a card is clicked: starts small and
+   slightly low, overshoots a bit, then settles.
+   To change the speed, edit 350ms. For a bigger pop, lower 0.85.
+   (The dark backdrop reuses your existing `fade-in` utility.) */
+@keyframes modal-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.85) translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@utility modal-pop {
+    animation: modal-pop 350ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+/* ---------- Modal pop out (closing) ----------
+   The opposite of `modal-pop`: the pop-up gives a tiny grow, then
+   shrinks and sinks away while fading out.
+   To change the speed, edit 250ms HERE and MODAL_CLOSE_DURATION_MS in
+   features/careers/hooks/useJobModal.js (they must match).
+   For a bigger shrink, lower 0.85. */
+@keyframes modal-pop-out {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.97) translateY(4px);
+    }
+}
+
+@utility modal-pop-out {
+    animation: modal-pop-out 200ms ease-in both;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+/* Backdrop fading out while the pop-up closes (reverse of `fade-in`) */
+@keyframes fade-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@utility fade-out {
+    animation: fade-out 250ms ease-in both;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+/* ============================================================
+ * PAGE POP (every page)
+ * ========================================================== */
+
+/* ---------- Page pop ----------
+   The whole page area pops into place whenever a page opens: starts slightly
+   small and a little low, overshoots a hair, then settles. Subtle on purpose.
+   Replays on every route change (MainLayout re-mounts it with a key).
+   To make it stronger: lower 0.96 (e.g. 0.92), raise 8px (e.g. 16px), raise 1.01.
+   To make it softer: move 0.96 closer to 1 and lower 8px.
+   To change the speed, edit 380ms. */
+@keyframes page-pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.01) translateY(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@utility page-pop {
+    animation: page-pop 380ms cubic-bezier(0.34, 1.3, 0.64, 1) both;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+/*
+ * Thin, visible scrollbar for scroll areas inside cards and pop-ups
+ * (used by ScrollArea). To make it thicker, change `thin` to `auto`;
+ * to change its color, edit the rgba value.
+ */
+@utility scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
+}
+
+/*
+ * Look of every form field (InputField, Select, Autocomplete): border, focus
+ * ring and error state. Size / radius / padding come from Tailwind classes
+ * (see components/forms/fieldStyles.js).
+ *  - Focus color: set --field-accent on the field (the `accentColor` prop does this)
+ *  - Error state: aria-invalid="true" turns the border red
+ */
+@utility field-control {
+    width: 100%;
+    background: #ffffff;
+    color: #111827;
+    border: 1px solid #e5e7eb;
+    outline: none;
+    transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+
+    &::placeholder {
+        color: #b4bac4;
+    }
+
+    &:focus {
+        border-color: var(--field-accent, #059669);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--field-accent, #059669) 18%, transparent);
+    }
+
+    &[aria-invalid="true"] {
+        border-color: #ef4444;
+    }
+
+    &[aria-invalid="true"]:focus {
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+    }
+
+    &:disabled {
+        background: #f9fafb;
+        color: #9ca3af;
+        cursor: not-allowed;
+    }
+}
+
+/* ============================================================
+ * NOTIFICATIONS PANEL
+ * Used only by features/notifications.
+ * ========================================================== */
+
+/* ---------- Modern scrollbar ----------
+   Thin, rounded, soft-green thumb with a transparent track.
+   Chrome / Edge / Safari use the ::-webkit-scrollbar rules; Firefox uses
+   the standard properties inside @supports.
+   To change the color, edit the two rgba(16, 185, 129, ...) values
+   (normal and hover). To change the thickness, edit the 8px. */
+@utility scrollbar-modern {
+    &::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: rgba(16, 185, 129, 0.3);
+        border-radius: 9999px;
+        /* transparent border + content-box = the thumb floats inside the track */
+        border: 2px solid transparent;
+        background-clip: content-box;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(16, 185, 129, 0.55);
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(16, 185, 129, 0.35) transparent;
+    }
+}
+
+/* ---------- Dropdown pop ----------
+   The panel drops in from the bell: slightly small and a little above, then settles.
+   To change the speed, edit 180ms. */
+@keyframes dropdown-pop {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@utility dropdown-pop {
+    transform-origin: top right;
+    animation: dropdown-pop 180ms cubic-bezier(0.34, 1.3, 0.64, 1) both;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+/* ---------- Row action buttons ----------
+   The check / trash buttons inside a notification row:
+   hidden until the row is hovered or focused; always visible on touch screens. */
+.notif-actions {
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+}
+
+.notif-row:hover .notif-actions,
+.notif-row:focus-within .notif-actions {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .notif-actions {
+        opacity: 1;
+    }
+}
+
+/* ============================================================
+ * SIGN-IN LOADER
+ * Used only by features/auth/components/AuthLoading.
+ * ========================================================== */
+
+/* ---------- Ring spin ----------
+   The gradient ring rotates. To change the speed, edit 1s.
+   With "reduce motion" on, it still turns, but slowly, so the user
+   can tell something is happening. */
+@keyframes auth-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.auth-spin {
+    animation: auth-spin 1s linear infinite;
+}
+
+/* ---------- Progress bar slide ----------
+   A short bar slides left to right, forever (indeterminate progress).
+   To change the speed, edit 1.4s. */
+@keyframes auth-bar {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(260%);
+    }
+}
+
+.auth-bar {
+    animation: auth-bar 1.4s ease-in-out infinite;
+}
+
+/* ---------- Dots after the text ----------
+   Three dots fade in turn ("Signing you in..."). The delay between
+   dots is set per dot with --dot-delay. */
+@keyframes auth-dot {
+
+    0%,
+    80%,
+    100% {
+        opacity: 0.2;
+    }
+
+    40% {
+        opacity: 1;
+    }
+}
+
+.auth-dot {
+    animation: auth-dot 1.2s ease-in-out infinite;
+    animation-delay: var(--dot-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-spin {
+        animation-duration: 3s;
+    }
+
+    .auth-bar,
+    .auth-dot {
+        animation: none;
+    }
+}

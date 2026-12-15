@@ -1,0 +1,364 @@
+[
+    {
+        "id": 1,
+        "template": "promotion",
+        "title": "Employee Level Alignment and Career Advancement",
+        "body": "We're proud to announce the promotion of our colleagues, recognizing their hard work and dedication to Forest Lake. Please join us in congratulating them on their new roles.",
+        "image": "announcements-2.webp",
+        "isRead": false,
+        "publishedAt": "2026-11-10",
+        "categories": [
+            "Company News",
+            "Employee Recognition"
+        ],
+        "department": "Human Resources",
+        "content": {
+            "heading": "Celebrating Our People and Their Growth",
+            "intro": [
+                "As part of our continued commitment to developing our people and strengthening Talent Management, we are pleased to celebrate an important HR milestone through the recalibration of employee levels and implementation of a structured promotion cycle.",
+                "This initiative reflects our commitment to recognizing individual capabilities, aligning roles and responsibilities, and creating meaningful opportunities for career growth. It also marks an important step toward building a stronger organization where our people can continue to develop and succeed.",
+                "We are proud to recognize the following employees as they mark an important milestone in their professional journeys. Among them are colleagues who have earned promotions through their demonstrated capabilities, contributions, and readiness to take on greater responsibilities."
+            ],
+            "banner": {
+                "label": "A moment worth celebrating",
+                "title": "Congratulations to our colleagues on their milestones!"
+            },
+            "groups": [
+                {
+                    "title": "Vice President",
+                    "people": [
+                        {
+                            "name": "Cruz, Jerome S.",
+                            "role": "Memorial Services",
+                            "photo": "promotions/cruz-jerome.png"
+                        },
+                        {
+                            "name": "Dizon, Gregorio P.",
+                            "role": "Office of the COO",
+                            "photo": "promotions/dizon-gregorio.png"
+                        },
+                        {
+                            "name": "Encarnacion, Marc Victorius O.",
+                            "role": "Executive Office",
+                            "photo": "promotions/encarnacion-marc.png"
+                        },
+                        {
+                            "name": "Olegario, John G.",
+                            "role": "Office of the GM",
+                            "photo": "promotions/olegario-john.png"
+                        }
+                    ]
+                },
+                {
+                    "title": "Assistant Vice President",
+                    "people": [
+                        {
+                            "name": "Ibayan, Rian",
+                            "role": "Technical Services",
+                            "photo": "promotions/ibayan-rian.png"
+                        },
+                        {
+                            "name": "Lago, Rodolfo T. Jr.",
+                            "role": "Landscape & Innovation",
+                            "photo": "promotions/lago-rodolfo.png"
+                        },
+                        {
+                            "name": "Torres, Silvino R. Jr.",
+                            "role": "Development & Operations",
+                            "photo": "promotions/torres-silvino.png"
+                        },
+                        {
+                            "name": "Tugano, Roland V.",
+                            "role": "Finance",
+                            "photo": "promotions/tugano-roland.png"
+                        }
+                    ]
+                },
+                {
+                    "title": "Sr. Manager",
+                    "people": [
+                        {
+                            "name": "Castro, Leonora L.",
+                            "role": "Development & Operations",
+                            "photo": "promotions/castro-leonora.png"
+                        },
+                        {
+                            "name": "Denito, Prescious Ritz D.",
+                            "role": "Internal Audit",
+                            "photo": "promotions/denito-prescious.png"
+                        },
+                        {
+                            "name": "Mabagos, Isagani D.",
+                            "role": "Development & Operations",
+                            "photo": "promotions/mabagos-isagani.png"
+                        },
+                        {
+                            "name": "Novora, Rhea P.",
+                            "role": "Property Management & Operations",
+                            "photo": "promotions/novora-rhea.png"
+                        },
+                        {
+                            "name": "Parilla, Mark Jay",
+                            "role": "Development & Operations",
+                            "photo": "promotions/parilla-mark-jay.png"
+                        }
+                    ]
+                },
+                {
+                    "title": "Manager",
+                    "people": [
+                        {
+                            "name": "Abadesa, Arnell L. Jr.",
+                            "role": "Information Technology",
+                            "photo": "promotions/abadesa-arnell.png"
+                        },
+                        {
+                            "name": "Morillo, Jane A.",
+                            "role": "Human Resources",
+                            "photo": "promotions/morillo-jane.png"
+                        },
+                        {
+                            "name": "Vasquez, Sheila Marie T.",
+                            "role": "Human Resources",
+                            "photo": "promotions/vasquez-sheila.png"
+                        },
+                        {
+                            "name": "Lopez, Maribeth P.",
+                            "role": "Finance",
+                            "photo": "promotions/lopez-maribeth.png"
+                        }
+                    ]
+                },
+                {
+                    "title": "Assistant Manager",
+                    "people": [
+                        {
+                            "name": "Amparo, Mary Rose D.",
+                            "role": "Human Resources",
+                            "photo": "promotions/amparo-mary-rose.png"
+                        },
+                        {
+                            "name": "Feliciano, Rommel M.",
+                            "role": "Development & Operations",
+                            "photo": "promotions/feliciano-rommel.png"
+                        },
+                        {
+                            "name": "Galo, Ana Liza G.",
+                            "role": "Finance",
+                            "photo": "promotions/galo-ana-liza.png"
+                        },
+                        {
+                            "name": "Paredes, Joanna P.",
+                            "role": "Memorial Services",
+                            "photo": "promotions/paredes-joanna.png"
+                        }
+                    ]
+                },
+                {
+                    "title": "Supervisor",
+                    "people": [
+                        {
+                            "name": "Manaois, Maria Kathrine V.",
+                            "role": "Executive Office",
+                            "photo": "promotions/manaois-maria-kathrine.png"
+                        },
+                        {
+                            "name": "Alzaga, Shermin M.",
+                            "role": "Finance",
+                            "photo": "promotions/alzaga-shermin.png"
+                        },
+                        {
+                            "name": "Sanggalang, Sandora Mary S.",
+                            "role": "Finance",
+                            "photo": "promotions/sanggalang-sandora.png"
+                        },
+                        {
+                            "name": "Sison, Ange Lina D.",
+                            "role": "Finance",
+                            "photo": "promotions/sison-ange-lina.png"
+                        },
+                        {
+                            "name": "Boluso, Kathy C.",
+                            "role": "Memorial Services",
+                            "photo": "promotions/boluso-kathy.png"
+                        },
+                        {
+                            "name": "Manalo, Rosalyn R.",
+                            "role": "Corporate Planning & Governance",
+                            "photo": "promotions/manalo-rosalyn.png"
+                        }
+                    ]
+                },
+                {
+                    "title": "Sr. Associate",
+                    "people": [
+                        {
+                            "name": "Anicete, Arjuna Deva T.",
+                            "role": "Finance",
+                            "photo": "promotions/anicete-arjuna.png"
+                        },
+                        {
+                            "name": "Bolivar, Steven L.",
+                            "role": "Memorial Services",
+                            "photo": "promotions/bolivar-steven.png"
+                        },
+                        {
+                            "name": "Dela Cruz, Lyra Crisied T.",
+                            "role": "Finance",
+                            "photo": "promotions/dela-cruz-lyra.png"
+                        },
+                        {
+                            "name": "Medina, Jovelyn S.",
+                            "role": "Finance",
+                            "photo": "promotions/medina-jovelyn.png"
+                        },
+                        {
+                            "name": "Manatad, Victoria Suga I.",
+                            "role": "Finance",
+                            "photo": "promotions/manatad-victoria.png"
+                        }
+                    ]
+                }
+            ],
+            "closing": {
+                "title": "Congratulations to everyone!",
+                "text": "We celebrate your achievements and look forward to your continued growth, contributions, and success with the Group."
+            }
+        }
+    },
+    {
+        "id": 2,
+        "template": "standard",
+        "title": "Forest Lake Biñan Brings Himala ng Pasko to Life at UNDASKO 2026",
+        "body": "Forest Lake Biñan brought the Himala ng Pasko to life at UNDASKO 2026, with a festive Christmas tree lighting, a special performance by P-pop group AZTER, and a heartfelt celebration of life, love, and remembrance.",
+        "image": "announcements-3.webp",
+        "isRead": false,
+        "publishedAt": "2026-10-16",
+        "categories": [
+            "Company News",
+            "Employee Recognition"
+        ],
+        "department": "Human Resources",
+        "content": [
+            {
+                "type": "heading",
+                "text": "Himala ng Pasko Comes Alive in Biñan"
+            },
+            {
+                "type": "paragraph",
+                "text": "Forest Lake Biñan brought the Himala ng Pasko to life at UNDASKO 2026, with a festive Christmas tree lighting, a special performance by P-pop group AZTER, and a heartfelt celebration of life, love, and remembrance."
+            },
+            {
+                "type": "callout",
+                "title": "UNDASKO 2026",
+                "text": "A meaningful holiday gathering where the warmth of Christmas met Forest Lake's enduring tribute to the lives and memories of loved ones."
+            },
+            {
+                "type": "paragraph",
+                "text": "The Christmas tree lighting filled the evening with light and celebration, bringing families, guests, and the Forest Lake community together for a memorable shared experience."
+            },
+            {
+                "type": "paragraph",
+                "text": "Through music, reflection, and community, Himala ng Pasko honored the season's spirit while creating space for remembrance and connection."
+            },
+            {
+                "type": "gallery",
+                "images": [
+                    "undasko-1.webp",
+                    "undasko-2.webp",
+                    "undasko-3.webp",
+                    "undasko-4.webp",
+                    "undasko-5.webp",
+                    "undasko-6.webp",
+                    "undasko-7.webp",
+                    "undasko-8.webp",
+                    "undasko-9.webp",
+                    "undasko-10.webp"
+                ]
+            },
+            {
+                "type": "heading",
+                "text": "A Celebration of Life, Love, and Remembrance",
+                "align": "center"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "template": "standard",
+        "title": "Forest Lake Opens Its 43rd Memorial Park in San Jacinto, Pangasinan",
+        "body": "Forest Lake is now in San Jacinto, Pangasinan. Our 43rd memorial park offers families a peaceful, dignified place to honor their loved ones, closer to home.",
+        "image": "announcements-1.jpg",
+        "isRead": false,
+        "publishedAt": "2026-10-11",
+        "categories": [
+            "Company News",
+            "Employee Recognition"
+        ],
+        "department": "Human Resources",
+        "content": [
+            {
+                "type": "heading",
+                "text": "A New Milestone. New Opportunities. A Stronger Future. 💚"
+            },
+            {
+                "type": "paragraph",
+                "text": "Forest Lake proudly marks another milestone with the launch of its 43rd memorial park in San Jacinto, Pangasinan, on October 11, 2026!"
+            },
+            {
+                "type": "paragraph",
+                "text": "This expansion reflects our continued commitment to bringing quality memorial care closer to more Filipino families, while creating new opportunities for communities to grow with us."
+            },
+            {
+                "type": "callout",
+                "icon": "map-pin",
+                "title": "San Jacinto, Pangasinan",
+                "text": "Forest Lake's 43rd memorial park expands its nationwide presence and brings trusted memorial care closer to the community."
+            },
+            {
+                "type": "paragraph",
+                "text": "As we expand our nationwide presence, we remain dedicated to helping families plan ahead with confidence, secure lasting legacies, and find peace of mind for generations to come."
+            },
+            {
+                "type": "gallery",
+                "images": [
+                    "san-jacinto-1.jpg",
+                    "san-jacinto-2.jpg",
+                    "san-jacinto-3.jpg"
+                ]
+            },
+            {
+                "type": "closing",
+                "title": "Forest Lake Memorial Park",
+                "text": "Growing Together, Building Legacies.",
+                "tone": "green"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "template": "gallery",
+        "title": "Forest Lake Sends Its Largest Delegation Yet to the NFDA International Convention & Expo",
+        "body": "This is Forest Lake Memorial Parks' largest delegation to the NFDA so far, a testament to our success and rapid growth.",
+        "image": "announcements-4.webp",
+        "isRead": false,
+        "publishedAt": "2026-10-29",
+        "categories": [
+            "Company News"
+        ],
+        "department": "Human Resources",
+        "content": {
+            "heading": "Our Biggest NFDA Delegation to Date",
+            "paragraphs": [
+                "This is Forest Lake Memorial Parks' largest delegation to the NFDA so far, and there should have been more if not for conflicts in personal circumstances. This is testament to our success and rapid growth.",
+                "Our thrust is to empower our leaders to match this growth, and to make Forest Lake A Better Place."
+            ],
+            "images": [
+                "nfda-1.webp",
+                "nfda-2.webp",
+                "nfda-3.webp"
+            ],
+            "ratio": "3/4"
+        }
+    }
+]

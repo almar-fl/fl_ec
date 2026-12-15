@@ -1,0 +1,32 @@
+[
+    {
+        "id": "alfred-xerez-burgos-jr",
+        "name": "Alfred Xerez Burgos Jr.",
+        "title": "Chairman",
+        "department": "Executive",
+        "tier": "c-suite",
+        "reportsTo": null,
+        "emoji": "✦",
+        "photo": "alfred-xerez-burgos-jr.png"
+    },
+    {
+        "id": "antonio-v-syyap",
+        "name": "Antonio V. Syyap",
+        "title": "Chairman Emeritus",
+        "department": "Executive",
+        "tier": "c-suite",
+        "reportsTo": null,
+        "emoji": "✦",
+        "photo": "antonio-v-syyap.png"
+    },
+    {
+        "id": "francisco-rodrigo",
+        "name": "Atty. Francisco Rodrigo",
+        "title": "Corporate Legal Executive Director",
+        "department": "Executive",
+        "tier": "c-suite",
+        "reportsTo": null,
+        "emoji": "✦",
+        "photo": "francisco-rodrigo.png"
+    }
+]

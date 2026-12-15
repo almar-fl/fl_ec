@@ -1,0 +1,897 @@
+{
+    "companies": [
+        {
+            "id": "fldi",
+            "name": "FLDI",
+            "locations": [
+                {
+                    "type": "head-office",
+                    "people": [
+                        {
+                            "id": 1,
+                            "name": "Raycasner Andaleon",
+                            "photo": "raycasnesr-andaleon",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 2,
+                            "name": "Ann Kathlyn Nalagon",
+                            "photo": "ann-kathlyn-nalagon",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 3,
+                            "name": "Norma Lynne Foy-os",
+                            "photo": "norma-lynn-foy-os",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 4,
+                            "name": "Jeanylyn Arevalo",
+                            "photo": "jeanylyn-arevalo",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 5,
+                            "name": "Ryan Laxamana",
+                            "photo": "ryan-laxamana",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 6,
+                            "name": "Michael John Amba",
+                            "photo": "michael-john-amba",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 7,
+                            "name": "Nathaniel Gerilla",
+                            "photo": "nathaniel-gerilla",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 8,
+                            "name": "Jinky Ecija",
+                            "photo": "jinky-ecija",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 9,
+                            "name": "Corrine Janelle Bonocan",
+                            "photo": "corrine-janelle-bonocan",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 10,
+                            "name": "Jerick Hernandez",
+                            "photo": "jerick-hernandez",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 11,
+                            "name": "Joeralden Macalalag",
+                            "photo": "joeralden-macalalag",
+                            "gender": "male"
+                        }
+                        
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "North Luzon - Urdaneta",
+                    "people": [
+                        {
+                            "id": 12,
+                            "name": "Ludy Ann Marquez",
+                            "photo": "ludy-ann-marquez",
+                            "gender": "female"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Bayambang",
+                    "people": [
+                        {
+                            "id": 13,
+                            "name": "Stephanie Ira Godinez",
+                            "photo": "stephanie-ira-godinez",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 14,
+                            "name": "Marjorie Joy Tamondong",
+                            "photo": "marjorie-joy-tamondong",
+                            "gender": "female"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Malasiqui",
+                    "people": [
+                        {
+                            "id": 15,
+                            "name": "Edilyn Casingal",
+                            "photo": "edilyn-casingal",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 16,
+                            "name": "Arweila Bataan",
+                            "photo": "arweila-bataan",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 17,
+                            "name": "Joman De Vera",
+                            "photo": "joman-de-vera",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 18,
+                            "name": "Jennifer Alvarez",
+                            "photo": "jennifer-alvarez",
+                            "gender": "female"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Manaoag",
+                    "people": [
+                        {
+                            "id": 19,
+                            "name": "Laiza Ann Gubatan",
+                            "photo": "laiza-ann-gubatan",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 20,
+                            "name": "Mark Lyster Pader",
+                            "photo": "mark-lyster-pader",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 21,
+                            "name": "Jerimie Laca",
+                            "photo": "jerimie-laca",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Mangaldan",
+                    "people": [
+                        {
+                            "id": 22,
+                            "name": "Ariel De Nieva",
+                            "photo": "ariel-de-nieva",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Pozorrubio",
+                    "people": [
+                        {
+                            "id": 23,
+                            "name": "Angelica May Pedrozo",
+                            "photo": "angelica-may-pedrozo",
+                            "gender": "female"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "San Carlos",
+                    "people": [
+                        {
+                            "id": 24,
+                            "name": "Carl Alexis Ocoma",
+                            "photo": "carl-alexis-ocoma",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 25,
+                            "name": "Mario Lavarias",
+                            "photo": "mario-lavarias",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Urdaneta",
+                    "people": [
+                        {
+                            "id": 26,
+                            "name": "Nicanor Espiritu",
+                            "photo": "nicanor-espiritu",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Talavera",
+                    "people": [
+                        {
+                            "id": 27,
+                            "name": "Rich John Batiles",
+                            "photo": "rich-john-batiles",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Sta. Rosa",
+                    "people": [
+                        {
+                            "id": 28,
+                            "name": "Rhia Marie Julian",
+                            "photo": "rhia-marie-julian",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 29,
+                            "name": "Bill Jerry Tanseco",
+                            "photo": "bill-jerry-tanseco",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 30,
+                            "name": "Jeffrey Manayao",
+                            "photo": "jeffrey-manayao",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "San Leonardo",
+                    "people": [
+                        {
+                            "id": 31,
+                            "name": "Darlene Macatunao",
+                            "photo": "darlene-macatunao",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 32,
+                            "name": "Ludivick Reyes",
+                            "photo": "ludivick-reyes",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 33,
+                            "name": "Marjorie Sulit",
+                            "photo": "marjorie-sulit",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 34,
+                            "name": "Roland Lacsi",
+                            "photo": "roland-lacsi",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Tarlac",
+                    "people": [
+                        {
+                            "id": 35,
+                            "name": "Maricar Moreno",
+                            "photo": "maricar-moreno",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 36,
+                            "name": "Eduardo Ortaleza",
+                            "photo": "eduardo-ortaleza",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Capas",
+                    "people": [
+                        {
+                            "id": 37,
+                            "name": "Meryll Cruz",
+                            "photo": "meryll-cruz",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 38,
+                            "name": "John Joseph Victoria",
+                            "photo": "john-joseph-victoria",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Floridablanca",
+                    "people": [
+                        {
+                            "id": 39,
+                            "name": "Melody Aragon",
+                            "photo": "melody-aragon",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 40,
+                            "name": "Katelyn Manuel",
+                            "photo": "katelyn-manuel",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 41,
+                            "name": "Karylle Keanne Angeles",
+                            "photo": "karylle-keanne-angeles",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 42,
+                            "name": "Beverly Mae Abadiano",
+                            "photo": "beverly-mae-abadiano",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 43,
+                            "name": "Ryan Gonzales",
+                            "photo": "ryan-gonzales",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "San Miguel",
+                    "people": [
+                        {
+                            "id": 44,
+                            "name": "John Vincent Villora",
+                            "photo": "john-vincent-villora",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 45,
+                            "name": "Camjelyn Puno",
+                            "photo": "camjelyn-puno",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 46,
+                            "name": "Samantha Victoria",
+                            "photo": "samantha-victoria",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 47,
+                            "name": "Jaybee Yamson",
+                            "photo": "jaybee-yamson",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 48,
+                            "name": "France Joseph Sta. Maria",
+                            "photo": "france-joseph-sta-maria",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "San Ildefonso",
+                    "people": [
+                        {
+                            "id": 49,
+                            "name": "Jhonard Tolentino",
+                            "photo": "jhonard-tolentino",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 50,
+                            "name": "Edgardo Saldero",
+                            "photo": "edgardo-saldero",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 51,
+                            "name": "Ernesto Pascual Jr.",
+                            "photo": "ernesto-pascual-jr",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Gapan",
+                    "people": [
+                        {
+                            "id": 52,
+                            "name": "Jady Lyn Francisco",
+                            "photo": "jady-lyn-francisco",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 53,
+                            "name": "Renz Cedrick Antonio",
+                            "photo": "renzcedrick-antonio",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 54,
+                            "name": "Catalino Saballero",
+                            "photo": "catalino-saballero",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Visayas - Bacolod",
+                    "people": [
+                        {
+                            "id": 55,
+                            "name": "Jomel Malan",
+                            "photo": "jomel-malan",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Visayas - Bago",
+                    "people": [
+                        {
+                            "id": 56,
+                            "name": "November Baria",
+                            "photo": "november-baria",
+                            "gender": "female"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Rosario",
+                    "people": [
+                        {
+                            "id": 57,
+                            "name": "Krizia Lei Carait",
+                            "photo": "krizia-lei-carait",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 58,
+                            "name": "Iris Faye Lopez",
+                            "photo": "iris-faye-lopez",
+                            "gender": "female"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Bago",
+                    "people": [
+                        {
+                            "id": 59,
+                            "name": "Angie Layoso",
+                            "photo": "angie-layoso",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 60,
+                            "name": "Christina Joy Pamplona",
+                            "photo": "christina-joy-pamplona",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 61,
+                            "name": "Jenirose Muyco",
+                            "photo": "jenirose-muyco",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 62,
+                            "name": "Andy Formacion",
+                            "photo": "andy-formacion",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 63,
+                            "name": "Gideon Songaling",
+                            "photo": "gideon-songaling",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 64,
+                            "name": "Edwin Alimane",
+                            "photo": "edwin-alimane",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Bacolod",
+                    "people": [
+                        {
+                            "id": 65,
+                            "name": "Rino France Barrios",
+                            "photo": "rino-france-barrios",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Cadiz",
+                    "people": [
+                        {
+                            "id": 66,
+                            "name": "Gladys Septimo",
+                            "photo": "gladys-septimo",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 67,
+                            "name": "Noel Gilarman Jr.",
+                            "photo": "noel-gilarman-jr",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 68,
+                            "name": "Ernie Teves",
+                            "photo": "ernie-teves",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 69,
+                            "name": "Albert John Asiain",
+                            "photo": "albert-john-asiain",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Cagayan de Oro",
+                    "people": [
+                        {
+                            "id": 70,
+                            "name": "Rodelo Roben",
+                            "photo": "rodelo-roben",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Davao",
+                    "people": [
+                        {
+                            "id": 71,
+                            "name": "John Segandoy",
+                            "photo": "john-segandoy",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Davao 1",
+                    "people": [
+                        {
+                            "id": 72,
+                            "name": "Engelbert Gasque",
+                            "photo": "engelbert-gasque",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Davao 2",
+                    "people": [
+                        {
+                            "id": 71,
+                            "name": "Joel Macasarte",
+                            "photo": "joel-macasarte",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Davao 3",
+                    "people": [
+                        {
+                            "id": 72,
+                            "name": "Arnold Baliguat",
+                            "photo": "arnold-baliguat",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Digos",
+                    "people": [
+                        {
+                            "id": 73,
+                            "name": "Princess Cole",
+                            "photo": "princess-cole",
+                            "gender": "female"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "General Santos",
+                    "people": [
+                        {
+                            "id": 74,
+                            "name": "Joemima Tuburan",
+                            "photo": "joemima-tuburan",
+                            "gender": "female"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Koronadal",
+                    "people": [
+                        {
+                            "id": 75,
+                            "name": "Romer Fanuga",
+                            "photo": "romer-fanuga",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Tagum",
+                    "people": [
+                        {
+                            "id": 76,
+                            "name": "Neil Bryan Mendoza",
+                            "photo": "neil-bryan-mendoza",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 77,
+                            "name": "Renante Rodica",
+                            "photo": "renante-rodica",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 78,
+                            "name": "Mark Anthony Aninipot",
+                            "photo": "mark-anthony-aninipot",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Zamboanga",
+                    "people": [
+                        {
+                            "id": 79,
+                            "name": "Rowel Ramos",
+                            "photo": "rowel-ramos",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 80,
+                            "name": "Jonel Dionisio",
+                            "photo": "jonel-dionisio",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 81,
+                            "name": "Manuel Solasco",
+                            "photo": "manuel-solasco",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Zamboanga 4",
+                    "people": [
+                        {
+                            "id": 82,
+                            "name": "Selina Terry Ann Regino",
+                            "photo": "selina-terry-ann-regino",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 83,
+                            "name": "Miriam Magno",
+                            "photo": "miriam-magno",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 84,
+                            "name": "Jonard Salvador",
+                            "photo": "jonard-salvador",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Kidapawan",
+                    "people": [
+                        {
+                            "id": 85,
+                            "name": "Jenica Marie Siao",
+                            "photo": "jenica-marie-siao",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 86,
+                            "name": "Vanessa Claire Jardin",
+                            "photo": "vanessa-claire-jardin",
+                            "gender": "female"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "flmsc",
+            "name": "FLMSC",
+            "locations": [
+                {
+                    "type": "site",
+                    "name": "Biñan",
+                    "people": [
+                        {
+                            "id": 1,
+                            "name": "Arnel Emperador",
+                            "photo": "arnel-emperador",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 2,
+                            "name": "Girard Jose Padlan",
+                            "photo": "girard-jose-padlan",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Iloilo",
+                    "people": [
+                        {
+                            "id": 3,
+                            "name": "Wilson Telleran",
+                            "photo": "wilson-telleran",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 4,
+                            "name": "Quennie Rose Palaez",
+                            "photo": "quennie-rose-palaez",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 5,
+                            "name": "R.N. Uzyn Marañon",
+                            "photo": "r.n.-uzyn-marañon",
+                            "gender": "female"
+                        },
+                        {
+                            "id": 6,
+                            "name": "Krista Layao",
+                            "photo": "krista-layao",
+                            "gender": "female"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "San Carlos",
+                    "people": [
+                        {
+                            "id": 7,
+                            "name": "Rica Mae Manzon",
+                            "photo": "maria-gagatam",
+                            "gender": "female"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Floridablanca",
+                    "people": [
+                        {
+                            "id": 8,
+                            "name": "Russel Buenaventura",
+                            "photo": "russel-buenaventura",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Bacolod",
+                    "people": [
+                        {
+                            "id": 9,
+                            "name": "Ramona Isidro",
+                            "photo": "ramona-isidro",
+                            "gender": "female"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Davao",
+                    "people": [
+                        {
+                            "id": 10,
+                            "name": "Nathaniel Noel Mahomot",
+                            "photo": "nathaniel-noel-mahomot",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 11,
+                            "name": "Carlos Magno Pelingon",
+                            "photo": "carlos-magno-pelingon",
+                            "gender": "male"
+                        }
+                    ]
+                },
+                {
+                    "type": "site",
+                    "name": "Digos",
+                    "people": [
+                        {
+                            "id": 12,
+                            "name": "Rowena Lipayao",
+                            "photo": "rowena-lipayao",
+                            "gender": "female"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "alexcy-corporation",
+            "name": "Alexcy Corporation",
+            "locations": [
+                {
+                    "type": "head-office",
+                    "people": [
+                        {
+                            "id": 1,
+                            "name": "Jose Antonio Xerez-Burgos",
+                            "photo": "jose-antonio-xerez-burgos",
+                            "gender": "male"
+                        },
+                        {
+                            "id": 2,
+                            "name": "Lovella Comparativo",
+                            "photo": "lovella-comparativo",
+                            "gender": "female"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
