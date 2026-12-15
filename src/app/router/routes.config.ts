@@ -19,23 +19,16 @@ const ProfilePage = lazy(() => import("@/features/profile/pages/ProfilePage"));
 const PoliciesPage = lazy(() => import("@/features/hr-services/pages/PoliciesPage"));
 const RoomBookings = lazy(() => import("@/features/hr-services/pages/RoomBookingPage"));
 
-const PlaceholderPage = lazy(() => import("@/pages/PlaceholderPage"));
-
 const ROUTE_LIST = [
     { path: ROUTES.HOME, title: "Home", component: HomePage },
     { path: ROUTES.ANNOUNCEMENTS, title: "Announcements", component: AnnouncementsPage },
     { path: "/Announcements/:id", title: "Announcement", component: AnnouncementDetailPage },
     { path: ROUTES.BIRTHDAYS, title: "Birthdays", component: BirthdaysPage },
-    { path: ROUTES.TALENT_DEVELOPMENT, title: "Talent Development", component: PlaceholderPage },
 
-    // HR Services
-    { path: ROUTES.ONBOARDING, title: "Onboarding", component: PlaceholderPage },
-    { path: ROUTES.ALL_REQUESTS, title: "All Requests", component: PlaceholderPage },
+    // Ready HR & company pages
     { path: ROUTES.ROOM_BOOKING, title: "Room Booking", component: RoomBookings },
     { path: ROUTES.POLICIES, title: "Policies", component: PoliciesPage },
-
     { path: ROUTES.FORMS, title: "Forms", component: FormsPage },
-    { path: ROUTES.CODE_OF_CONDUCT, title: "Code of Conduct", component: PlaceholderPage },
     { path: ROUTES.CAREERS, title: "Careers", component: CareersPage },
     { path: ROUTES.OUR_LEADERS, title: "Organization", component: LeadersPage },
 
@@ -43,8 +36,7 @@ const ROUTE_LIST = [
     { path: ROUTES.PROFILE, title: "Profile", component: ProfilePage },
 ];
 
-// Every route that still uses PlaceholderPage hides the footer automatically.
 export const APP_ROUTES = ROUTE_LIST.map((route) => ({
     ...route,
-    hideFooter: route.component === PlaceholderPage,
+    hideFooter: false,
 }));
