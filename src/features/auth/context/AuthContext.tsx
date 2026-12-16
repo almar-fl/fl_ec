@@ -30,6 +30,60 @@ function buildUser(account, graph, avatarUrl) {
     };
 }
 
+const SILENT_REDIRECT_KEY = "ec-tried-silent-redirect";
+const LAST_LOGIN_HINT_KEY = "ec-last-login-hint";
+
+function hasTriedSilentRedirect() {
+    try {
+        return sessionStorage.getItem(SILENT_REDIRECT_KEY) === "1";
+    } catch {
+        // If sessionStorage is unavailable, skip redirect to avoid loops
+        return true;
+    }
+}
+
+function markSilentRedirectTried() {
+    try {
+        sessionStorage.setItem(SILENT_REDIRECT_KEY, "1");
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+function clearSilentRedirectTried() {
+    try {
+        sessionStorage.removeItem(SILENT_REDIRECT_KEY);
+    } catch {
+        /* ignore */
+    }
+}
+
+function getLastLoginHint() {
+    try {
+        return localStorage.getItem(LAST_LOGIN_HINT_KEY) || undefined;
+    } catch {
+        return undefined;
+    }
+}
+
+function saveLastLoginHint(username) {
+    if (!username) return;
+    try {
+        localStorage.setItem(LAST_LOGIN_HINT_KEY, username);
+    } catch {
+        /* ignore */
+    }
+}
+
+function clearLastLoginHint() {
+    try {
+        localStorage.removeItem(LAST_LOGIN_HINT_KEY);
+    } catch {
+        /* ignore */
+    }
+}
+
 /**
  * Provides the signed-in user and the auth status to the whole app.
  *
@@ -38,10 +92,15 @@ function buildUser(account, graph, avatarUrl) {
  *  - "authenticated"    user is signed in (user is filled in)
  *  - "unauthenticated"  show the Login page
  *
- * Automatic login: if there is no cached account, we try ONE silent
- * Microsoft sign-in using the device/browser session (ssoSilent). If that
- * fails, status becomes "unauthenticated" and the user clicks the button
- * on the Login page (signIn).
+ * Cross-OS automatic login (Windows, macOS, Android, iOS):
+ *  1. Try hidden-iframe ssoSilent (fast, zero flicker on Windows Edge/Chrome
+ *     with PRT/WAM and desktop browsers where Entra cookies are allowed).
+ *  2. If ssoSilent fails (e.g. iOS/macOS Safari ITP blocking third-party
+ *     cookies, Firefox ETP, or mobile Enterprise SSO plug-ins that only
+ *     intercept top-level navigations), fall back ONCE per session to a
+ *     top-level silent redirect: loginRedirect({ ...loginRequest, prompt: "none" }).
+ *  3. If no OS/browser Microsoft session exists, Entra redirects right back
+ *     without showing a prompt, and we render the Login page.
  */
 export function AuthProvider({ children }) {
     const { instance, accounts, inProgress } = useMsal();
@@ -53,24 +112,56 @@ export function AuthProvider({ children }) {
     const [error, setError] = useState(null);
     const triedSilent = useRef(false);
 
-    // --- 1. No account yet: try the automatic (device) sign-in once ---
+    const skipAutoLogin =
+        inProgress === InteractionStatus.None &&
+        !account &&
+        hasTriedSilentRedirect();
+
+    // --- 1. No account yet: try automatic OS/browser sign-in ---
     useEffect(() => {
         if (inProgress !== InteractionStatus.None) return; // wait for MSAL
         if (account) return; // handled by the effect below
-        if (triedSilent.current) return; // result handled by the promise below
+        if (skipAutoLogin) return; // already returned from silent redirect or logged out
+        if (triedSilent.current) return; // already attempted in this mount
         triedSilent.current = true;
 
+        const loginHint = getLastLoginHint();
+        const silentReq = loginHint
+            ? { ...loginRequest, loginHint }
+            : loginRequest;
+
+        // Step A: Hidden iframe ssoSilent (best UX on Windows/desktop Chromium)
         instance
-            .ssoSilent(loginRequest)
-            .then((result) => instance.setActiveAccount(result.account))
-            .catch(() => setStatus("unauthenticated")); // show the Login page
-    }, [instance, inProgress, account]);
+            .ssoSilent(silentReq)
+            .then((result) => {
+                instance.setActiveAccount(result.account);
+            })
+            .catch(async () => {
+                // Step B: Top-level silent redirect for iOS/macOS Safari,
+                // Firefox ETP, and mobile Enterprise SSO plug-ins.
+                if (!markSilentRedirectTried()) {
+                    setStatus("unauthenticated");
+                    return;
+                }
+                try {
+                    await instance.loginRedirect({
+                        ...loginRequest,
+                        prompt: "none",
+                    });
+                } catch {
+                    setStatus("unauthenticated");
+                }
+            });
+    }, [instance, inProgress, account, skipAutoLogin]);
 
     // --- 2. Account available: load the Microsoft profile + photo ---
     useEffect(() => {
         if (!account) return;
         let cancelled = false;
         let photoUrl = null;
+
+        clearSilentRedirectTried();
+        saveLastLoginHint(account.username);
 
         (async () => {
             instance.setActiveAccount(account);
@@ -109,6 +200,7 @@ export function AuthProvider({ children }) {
     // --- Manual sign-in (Login page button) ---
     const signIn = useCallback(async () => {
         setError(null);
+        clearSilentRedirectTried();
         try {
             await instance.loginRedirect(loginRequest); // goes to Microsoft, then back to Home
         } catch (e) {
@@ -117,9 +209,24 @@ export function AuthProvider({ children }) {
         }
     }, [instance]);
 
+    // --- Sign out ---
+    const logout = useCallback(async () => {
+        clearLastLoginHint();
+        markSilentRedirectTried(); // avoid immediate auto-login after explicit logout
+        try {
+            await instance.logoutRedirect({
+                account: account ?? undefined,
+            });
+        } catch (e) {
+            console.error("Sign-out failed:", e);
+        }
+    }, [instance, account]);
+
+    const effectiveStatus = skipAutoLogin ? "unauthenticated" : status;
+
     const value = useMemo(
-        () => ({ user, status, error, signIn }),
-        [user, status, error, signIn]
+        () => ({ user, status: effectiveStatus, error, signIn, logout }),
+        [user, effectiveStatus, error, signIn, logout]
     );
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
