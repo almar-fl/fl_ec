@@ -22,11 +22,17 @@ import HeroCarousel from "../components/HeroCarousel";
 import AnnouncementsSection from "../components/AnnouncementsSection";
 import BirthdaysSection from "../components/BirthdaysSection";
 
+const MAX_FULL_GIVEN_NAME_LENGTH = 6;
+
 export default function HomePage() {
     const { user } = useAuth();
     const data = useHomeData();
 
-    const firstName = user?.firstName?.split(" ")[0] ?? user?.name?.split(" ")[0] ?? "there";
+    const givenName = user?.firstName?.trim() || "";
+    const firstName =
+        givenName && givenName.length <= MAX_FULL_GIVEN_NAME_LENGTH
+            ? givenName
+            : givenName.split(" ")[0] || user?.name?.trim().split(" ")[0] || "there";
     const company =
         [user?.companyName, user?.company].find((v) => typeof v === "string" && v) ??
         APP_CONFIG.company;

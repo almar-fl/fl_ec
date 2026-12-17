@@ -35,6 +35,9 @@ export const msalConfig = {
 /** What we ask Microsoft for: basic sign-in + read the user's own profile. */
 export const loginRequest = {
     scopes: ["User.Read"],
+    extraQueryParameters: {
+        domain_hint: "forestlakeparks.com",
+    },
 };
 
 export const GRAPH_BASE_URL = "https://graph.microsoft.com/v1.0";
