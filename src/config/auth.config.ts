@@ -55,3 +55,6 @@ export const API_SCOPE =
 export const apiTokenRequest = {
     scopes: [API_SCOPE],
 };
+
+/** Same-origin URL for HR Hub (shares localStorage MSAL cache & Hub.Access token). */
+export const HR_HUB_URL = import.meta.env.VITE_HR_HUB_URL || "/hr-hub/";
