@@ -1,6 +1,9 @@
-import { Menu } from "lucide-react";
+import { useState } from "react";
+import { ExternalLink, Menu } from "lucide-react";
 import { Button } from "@/components";
 import { APP_CONFIG } from "@/config/app.config";
+import { HR_HUB_URL } from "@/config/auth.config";
+import { getApiAccessToken } from "@/services/apiClient";
 import alexcyLogo from "@/assets/images/Alexcy Logo.png";
 import NotificationMenu from "@/features/notifications/components/NotificationMenu";
 
@@ -8,6 +11,22 @@ import NotificationMenu from "@/features/notifications/components/NotificationMe
  * Fixed top bar (white, with a soft shadow and no border).
  */
 export default function TopBar({ onMenuClick }: { onMenuClick?: () => void }) {
+    const [openingHrHub, setOpeningHrHub] = useState(false);
+
+    const handleOpenHrHub = async () => {
+        if (openingHrHub) return;
+        setOpeningHrHub(true);
+        try {
+            // Prime the shared MSAL localStorage cache with the Hub.Access token
+            // before navigating to same-origin /hr-hub/.
+            await getApiAccessToken();
+        } catch {
+            // Proceed anyway; HR Hub will handle sign-in / silent SSO if needed.
+        } finally {
+            window.location.assign(HR_HUB_URL);
+        }
+    };
+
     return (
         <header
             className="fixed left-0 right-0 top-0 z-20 flex h-(--topbar-height) items-center justify-between gap-3 bg-white px-4 sm:px-6 lg:left-(--sidebar-width)"
@@ -42,8 +61,17 @@ export default function TopBar({ onMenuClick }: { onMenuClick?: () => void }) {
                 </span>
             </div>
 
-            {/* --- Right: notifications bell --- */}
+            {/* --- Right: temporary HR Hub shortcut + notifications bell --- */}
             <div className="flex shrink-0 items-center gap-3">
+                <button
+                    type="button"
+                    onClick={handleOpenHrHub}
+                    disabled={openingHrHub}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-100 disabled:opacity-60"
+                >
+                    <span>{openingHrHub ? "Opening…" : "HR Hub"}</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
                 <NotificationMenu />
             </div>
         </header>
