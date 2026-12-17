@@ -44,7 +44,7 @@ export const GRAPH_BASE_URL = "https://graph.microsoft.com/v1.0";
 
 export const API_BASE_URL = (
     import.meta.env.VITE_API_BASE_URL ||
-    "https://employeeconnect.forestlakeparks.com:8105/employeeconnect"
+    "https://employeeconnect.forestlakeparks.com:8105/employeeconnect-admin"
 ).replace(/\/+$/, "");
 
 export const API_SCOPE =
@@ -58,3 +58,6 @@ export const apiTokenRequest = {
 
 /** Same-origin URL for HR Hub (shares localStorage MSAL cache & Hub.Access token). */
 export const HR_HUB_URL = import.meta.env.VITE_HR_HUB_URL || "/hr-hub/";
+
+/** Same-origin URL for Employee Connect Admin (shares localStorage MSAL cache & Hub.Access token). */
+export const EC_ADMIN_URL = import.meta.env.VITE_EC_ADMIN_URL || "/employee-connect-admin/";

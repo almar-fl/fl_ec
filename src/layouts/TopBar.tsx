@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ExternalLink, Menu } from "lucide-react";
 import { Button } from "@/components";
 import { APP_CONFIG } from "@/config/app.config";
-import { HR_HUB_URL } from "@/config/auth.config";
+import { EC_ADMIN_URL, HR_HUB_URL } from "@/config/auth.config";
 import { getApiAccessToken } from "@/services/apiClient";
 import alexcyLogo from "@/assets/images/Alexcy Logo.png";
 import NotificationMenu from "@/features/notifications/components/NotificationMenu";
@@ -11,19 +11,19 @@ import NotificationMenu from "@/features/notifications/components/NotificationMe
  * Fixed top bar (white, with a soft shadow and no border).
  */
 export default function TopBar({ onMenuClick }: { onMenuClick?: () => void }) {
-    const [openingHrHub, setOpeningHrHub] = useState(false);
+    const [openingApp, setOpeningApp] = useState<"hr-hub" | "ec-admin" | null>(null);
 
-    const handleOpenHrHub = async () => {
-        if (openingHrHub) return;
-        setOpeningHrHub(true);
+    const handleOpenSameOriginApp = async (target: "hr-hub" | "ec-admin", url: string) => {
+        if (openingApp) return;
+        setOpeningApp(target);
         try {
             // Prime the shared MSAL localStorage cache with the Hub.Access token
-            // before navigating to same-origin /hr-hub/.
+            // before navigating to same-origin /hr-hub/ or /employee-connect-admin/.
             await getApiAccessToken();
         } catch {
-            // Proceed anyway; HR Hub will handle sign-in / silent SSO if needed.
+            // Proceed anyway; the target app will handle sign-in / silent SSO if needed.
         } finally {
-            window.location.assign(HR_HUB_URL);
+            window.location.assign(url);
         }
     };
 
@@ -61,15 +61,24 @@ export default function TopBar({ onMenuClick }: { onMenuClick?: () => void }) {
                 </span>
             </div>
 
-            {/* --- Right: temporary HR Hub shortcut + notifications bell --- */}
-            <div className="flex shrink-0 items-center gap-3">
+            {/* --- Right: temporary HR Hub + EC Admin shortcuts + notifications bell --- */}
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
                 <button
                     type="button"
-                    onClick={handleOpenHrHub}
-                    disabled={openingHrHub}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-100 disabled:opacity-60"
+                    onClick={() => handleOpenSameOriginApp("hr-hub", HR_HUB_URL)}
+                    disabled={openingApp !== null}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-100 disabled:opacity-60"
                 >
-                    <span>{openingHrHub ? "Opening…" : "HR Hub"}</span>
+                    <span>{openingApp === "hr-hub" ? "Opening…" : "HR Hub"}</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+                <button
+                    type="button"
+                    onClick={() => handleOpenSameOriginApp("ec-admin", EC_ADMIN_URL)}
+                    disabled={openingApp !== null}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:opacity-60"
+                >
+                    <span>{openingApp === "ec-admin" ? "Opening…" : "EC Admin"}</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
                 <NotificationMenu />
