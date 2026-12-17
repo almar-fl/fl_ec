@@ -15,7 +15,9 @@ export function useAnnouncementFilters(items) {
         const q = query.trim().toLowerCase();
         if (!q) return items;
         return items.filter(
-            (item) => item.title.toLowerCase().includes(q) || item.body.toLowerCase().includes(q),
+            (item) =>
+                (item.title ?? "").toLowerCase().includes(q) ||
+                (item.body ?? "").toLowerCase().includes(q),
         );
     }, [items, query]);
 

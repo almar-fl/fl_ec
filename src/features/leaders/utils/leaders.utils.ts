@@ -28,9 +28,12 @@ const PHOTOS = Object.fromEntries(
     Object.entries(PHOTO_MODULES).map(([path, url]) => [path.split("/").pop(), url]),
 );
 
-/* File name from the JSON -> image URL, or null (the avatar then shows initials) */
+/* URL or local file name -> image URL, or null (the avatar then shows initials) */
 export function getLeaderPhoto(fileName) {
     if (!fileName) return null;
+    if (/^(https?:\/\/|data:|blob:|\/)/i.test(fileName)) {
+        return fileName;
+    }
     const url = PHOTOS[fileName];
     if (!url && import.meta.env.DEV) {
         console.warn(

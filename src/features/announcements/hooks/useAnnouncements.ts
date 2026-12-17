@@ -1,29 +1,37 @@
 /**
- * useAnnouncements.js
+ * useAnnouncements.ts
  * ----------------------------------------------------------------------------
- * Loads the announcements.
+ * Loads the announcements from the Employee Connect API.
  * Returns: { items, isLoading, error }
  * ----------------------------------------------------------------------------
  */
 
 import { useEffect, useState } from "react";
-import { fetchAnnouncements } from "../services/announcementsService";
+import { AnnouncementItem, fetchAnnouncements } from "../services/announcementsService";
 
 export function useAnnouncements() {
-    const [items, setItems] = useState([]);
+    const [items, setItems] = useState<AnnouncementItem[]>([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState(null);
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        let cancelled = false;
+        const controller = new AbortController();
 
-        fetchAnnouncements()
-            .then((data) => !cancelled && setItems(data))
-            .catch(() => !cancelled && setError("Could not load announcements."))
-            .finally(() => !cancelled && setIsLoading(false));
+        fetchAnnouncements(controller.signal)
+            .then((data) => {
+                if (!controller.signal.aborted) setItems(data);
+            })
+            .catch((err) => {
+                if (controller.signal.aborted || err?.name === "AbortError") return;
+                console.error("Failed to load announcements:", err);
+                setError("Could not load announcements.");
+            })
+            .finally(() => {
+                if (!controller.signal.aborted) setIsLoading(false);
+            });
 
         return () => {
-            cancelled = true;
+            controller.abort();
         };
     }, []);
 

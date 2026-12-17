@@ -220,6 +220,26 @@ export function ClosingBlock({ title, text, tone = "dark", divider = false }) {
     );
 }
 
+// ===== Single image (from API AnnouncementContent Type="Image") =====
+export function ImageBlock({ imageUrl, caption }: { imageUrl?: string; caption?: string | null }) {
+    if (!imageUrl) return null;
+    return (
+        <figure className="flex flex-col gap-2">
+            <img
+                src={imageUrl}
+                alt={caption || ""}
+                loading="lazy"
+                className="w-full rounded-3xl object-cover"
+            />
+            {caption && (
+                <figcaption className="text-center text-xs" style={{ color: "#6b7280" }}>
+                    {caption}
+                </figcaption>
+            )}
+        </figure>
+    );
+}
+
 // ===== type -> component (used by the standard template) =====
 const BLOCKS = {
     heading: HeadingBlock,
@@ -227,6 +247,7 @@ const BLOCKS = {
     callout: CalloutBlock,
     banner: BannerBlock,
     gallery: GalleryBlock,
+    image: ImageBlock,
     people: PeopleBlock,
     closing: ClosingBlock,
 };

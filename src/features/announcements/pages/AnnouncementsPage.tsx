@@ -60,9 +60,21 @@ export default function AnnouncementsPage() {
             {showEmpty && (
                 <EmptyState
                     icon="search"
-                    title="No announcements match your search"
+                    title={
+                        query.trim()
+                            ? "No announcements match your search"
+                            : "No announcements yet"
+                    }
                     titleColor="#94a3b8"
-                    
+                    action={
+                        query.trim()
+                            ? {
+                                  label: "Clear search",
+                                  onClick: () => setQuery(""),
+                                  color: EMPTY_ACTION_COLOR,
+                              }
+                            : undefined
+                    }
                 />
             )}
 

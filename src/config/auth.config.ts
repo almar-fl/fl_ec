@@ -41,3 +41,17 @@ export const loginRequest = {
 };
 
 export const GRAPH_BASE_URL = "https://graph.microsoft.com/v1.0";
+
+export const API_BASE_URL = (
+    import.meta.env.VITE_API_BASE_URL ||
+    "https://employeeconnect.forestlakeparks.com:8105/employeeconnect"
+).replace(/\/+$/, "");
+
+export const API_SCOPE =
+    import.meta.env.VITE_API_SCOPE ||
+    "api://efd36903-b015-4f72-b596-695f6a975f28/Hub.Access";
+
+/** Access token request for the Employee Connect .NET API. */
+export const apiTokenRequest = {
+    scopes: [API_SCOPE],
+};
