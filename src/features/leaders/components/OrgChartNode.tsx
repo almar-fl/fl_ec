@@ -119,17 +119,19 @@ export default function OrgChartNode({
                 >
                     {leader.name}
                 </span>
-                <span
-                    style={{
-                        marginTop: 4,
-                        fontSize: TEXT.title,
-                        fontWeight: 700,
-                        lineHeight: 1.25,
-                        color: accent.text,
-                    }}
-                >
-                    {leader.title}
-                </span>
+                {leader.title && (
+                    <span
+                        style={{
+                            marginTop: 4,
+                            fontSize: TEXT.title,
+                            fontWeight: 700,
+                            lineHeight: 1.25,
+                            color: accent.text,
+                        }}
+                    >
+                        {leader.title}
+                    </span>
+                )}
                 {ORG_CHART.showDepartmentTag && (
                     <span style={{ marginTop: 10 }}>
                         <LeaderTag label={leader.department} accent={accent} />

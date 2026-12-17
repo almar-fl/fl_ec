@@ -1,42 +1,23 @@
 /*
- * LeadersPage.jsx
+ * LeadersPage.tsx
  * ------------------------------------------------------------------
  * The Our Leaders page. Renders inside MainLayout's <Outlet />, so it
  * has no sidebar / background / footer of its own.
  *
  * Layout, top to bottom:
- *   PageHeader -> OrgChart
+ *   PageHeader -> OrgChart -> EmployeeListSection
  *
- * DATA: src/data/leaders.data.json (JSON has no comments, so the guide
- * is here). Each leader:
- *   id          unique, lowercase, hyphens (used by reportsTo)
- *   name, title text shown on the card
- *   department  key in DEPARTMENTS (leaders.config.js); drives the colors
- *   tier        "c-suite" shows the crown circle on the card
- *   reportsTo   id of the manager, or null for someone on the top row.
- *               If nobody reports to anybody, the chart shows the flat
- *               row; as soon as someone has a manager, it becomes the
- *               full org chart with connector lines.
- *   emoji       small badge on the photo
- *   photo       file name of the picture in src/assets/features/leaders/
- *               (e.g. "margaret-chen.jpg"), or null for the initials
- * Siblings appear left to right in the order listed in the JSON.
- *
- * To add someone below a leader -> copy an object in the JSON, give it a
- *   new id and set "reportsTo" to the manager's id.
- * To change the header icon / color / animation -> edit HEADER below.
- * To change the chart look -> edit ORG_CHART in leaders.config.js.
- * To use an API later: replace the JSON import with a service in
- * features/leaders/services/ that returns the same shape.
+ * DATA: Loaded from /api/ourleaders via useLeaders().
  * ------------------------------------------------------------------
  */
 
 import { Crown } from "lucide-react";
+import EmptyState from "@/components/feedback/EmptyState";
 import PageHeader from "@/components/layout/PageHeader";
-import LEADERS from "@/data/leaders.data.json";
 import OrgChart from "../components/OrgChart";
 import EmployeeListSection from "../components/EmployeeListSection";
 import { LEADERS_ACCENT } from "../config/leaders.config";
+import { useLeaders } from "../hooks/useLeaders";
 import { useLeadersTree } from "../hooks/useLeadersTree";
 import { pluralize } from "../utils/leaders.utils";
 
@@ -52,7 +33,12 @@ const HEADER = {
 };
 
 export default function LeadersPage() {
-    const roots = useLeadersTree(LEADERS);
+    const { leaders, isLoading, error } = useLeaders();
+    const roots = useLeadersTree(leaders);
+
+    const subtitle = isLoading
+        ? "Loading leaders…"
+        : `${pluralize(leaders.length, "leader")} shaping our company's future`;
 
     return (
         <div
@@ -61,7 +47,7 @@ export default function LeadersPage() {
         >
             <PageHeader
                 title="Our Leaders"
-                subtitle={`${pluralize(LEADERS.length, "leader")} shaping our company's future`}
+                subtitle={subtitle}
                 icon={HEADER.icon}
                 color={HEADER.color}
                 animation={HEADER.animation}
@@ -69,7 +55,18 @@ export default function LeadersPage() {
                 iconSize={HEADER.iconSize}
             />
 
-            <OrgChart roots={roots} />
+            {isLoading && <p style={{ color: "#6b7280" }}>Loading leaders…</p>}
+            {error && <p style={{ color: "#e11d48" }}>{error}</p>}
+
+            {!isLoading && !error && roots.length === 0 && (
+                <EmptyState
+                    icon="search"
+                    title="No leaders found"
+                    titleColor="#94a3b8"
+                />
+            )}
+
+            {!isLoading && !error && roots.length > 0 && <OrgChart roots={roots} />}
 
             <EmployeeListSection />
         </div>

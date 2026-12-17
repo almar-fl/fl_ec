@@ -21,15 +21,26 @@ export function useHomeData() {
     const [hero, setHero] = useState([]);
 
     useEffect(() => {
-        let active = true; // ignore results if the page was left
-        fetchLatestAnnouncements(HOME_ANNOUNCEMENT_LIMIT)
-            .then((items) => active && setAnnouncements(items))
-            .catch(() => active && setAnnouncements([]));
+        const controller = new AbortController();
+        fetchLatestAnnouncements(HOME_ANNOUNCEMENT_LIMIT, controller.signal)
+            .then((items) => {
+                if (!controller.signal.aborted) setAnnouncements(items);
+            })
+            .catch((err) => {
+                if (!controller.signal.aborted && err?.name !== "AbortError") {
+                    console.error("Failed to load home announcements:", err);
+                    setAnnouncements([]);
+                }
+            });
         fetchHeroSlides()
-            .then((items) => active && setHero(items))
-            .catch(() => active && setHero([]));
+            .then((items) => {
+                if (!controller.signal.aborted) setHero(items);
+            })
+            .catch(() => {
+                if (!controller.signal.aborted) setHero([]);
+            });
         return () => {
-            active = false;
+            controller.abort();
         };
     }, []);
 

@@ -1,100 +1,273 @@
 /**
- * announcementsService.js
+ * announcementsService.ts
  * ----------------------------------------------------------------------------
- * Data access for announcements. Right now it reads src/data/announcements.data.json.
+ * Live API integration for Employee Connect API:
+ *   - /api/announcements
+ *   - /api/announcementcontents
  *
- * Images: the JSON only stores FILE NAMES (e.g. "announcements-1.png"). This file
- * turns each name into the real URL, using the files in
- * src/assets/features/announcements/ (subfolders are allowed: "nfda/lake.webp").
- *   - item.image        -> item.imageUrl   (picture on the list card)
- *   - item.heroImage    -> item.heroUrl    (big picture on the detail page;
- *                                           optional, falls back to image)
- *   - standard:  gallery "images" -> block.imageUrls, people[].photo -> photoUrl
- *   - promotion: groups[].people[].photo -> photoUrl
- *   - gallery:   content.images -> content.imageUrls
- *
- * To connect the real API later, replace the data source in the two fetch
- * functions and set the URLs from the API fields instead of toUrl().
- * To support a new template with images -> add a case in resolveContent.
+ * Maps API DTOs into the UI shape consumed by HomePage, AnnouncementsPage,
+ * and AnnouncementDetailPage, while also exposing full CRUD operations.
  * ----------------------------------------------------------------------------
  */
 
-import announcementsData from "@/data/announcements.data.json";
+import { apiClient, ApiError } from "@/services/apiClient";
+import {
+    AnnouncementContentDto,
+    AnnouncementDto,
+    UpsertAnnouncementContentRequest,
+    UpsertAnnouncementRequest,
+    isSoftDeletedStatus,
+} from "@/services/apiTypes";
 
-// ===== Image lookup =====
+// ===== Optional fallback lookup for bundled local announcement assets =====
 const imageModules = import.meta.glob(
-  "@/assets/features/announcements/**/*.{png,jpg,jpeg,webp,avif}",
-  { eager: true, import: "default" },
+    "@/assets/features/announcements/**/*.{png,jpg,jpeg,webp,avif}",
+    { eager: true, import: "default" },
 );
 const FOLDER_MARKER = "/assets/features/announcements/";
-const imageByName = Object.fromEntries(
-  Object.entries(imageModules).map(([path, url]) => [path.split(FOLDER_MARKER)[1], url]),
+const imageByName: Record<string, string> = Object.fromEntries(
+    Object.entries(imageModules).map(([path, url]) => [
+        path.split(FOLDER_MARKER)[1],
+        url as string,
+    ]),
 );
-const toUrl = (name) => imageByName[name] ?? null;
 
-// ===== Helpers =====
-const withPhotoUrls = (people = []) => people.map((p) => ({ ...p, photoUrl: toUrl(p.photo) }));
-const toUrls = (names = []) => names.map(toUrl).filter(Boolean);
-
-// "standard" blocks: attach image URLs
-function resolveBlock(block) {
-  switch (block.type) {
-    case "gallery":
-      return { ...block, imageUrls: toUrls(block.images) };
-    case "people":
-      return { ...block, people: withPhotoUrls(block.people) };
-    default:
-      return block;
-  }
+function resolveImageUrl(value: string | null | undefined): string | null {
+    if (!value) return null;
+    const trimmed = value.trim();
+    if (!trimmed) return null;
+    if (/^(https?:\/\/|data:|blob:|\/)/i.test(trimmed)) {
+        return trimmed;
+    }
+    return imageByName[trimmed] ?? trimmed;
 }
 
-// Content differs per template, so each template resolves its own images.
-function resolveContent(item) {
-  const content = item.content ?? {};
+// ===== Client-side read tracking (localStorage) =====
+const READ_STORAGE_KEY = "ec-read-announcements";
 
-  switch (item.template) {
-    case "promotion":
-      return {
-        ...content,
-        groups: (content.groups ?? []).map((group) => ({
-          ...group,
-          people: withPhotoUrls(group.people),
-        })),
-      };
-    case "gallery":
-      return { ...content, imageUrls: toUrls(content.images) };
-    default:
-      return (Array.isArray(item.content) ? item.content : []).map(resolveBlock);
-  }
+function getReadIds(): Set<string> {
+    try {
+        const raw = localStorage.getItem(READ_STORAGE_KEY);
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        return new Set(Array.isArray(parsed) ? parsed.map(String) : []);
+    } catch {
+        return new Set();
+    }
 }
 
-function toAnnouncement(item) {
-  return {
-    ...item,
-    imageUrl: toUrl(item.image),
-    heroUrl: item.heroImage ? toUrl(item.heroImage) : null,
-    content: resolveContent(item),
-  };
+export function markAnnouncementAsRead(id: string | number): void {
+    try {
+        const ids = getReadIds();
+        ids.add(String(id));
+        localStorage.setItem(READ_STORAGE_KEY, JSON.stringify([...ids]));
+    } catch {
+        /* ignore storage failures */
+    }
 }
 
-// ===== Public API =====
-export async function fetchAnnouncements() {
-  return [...announcementsData]
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)) // newest first
-    .map(toAnnouncement);
+// ===== DTO -> UI mappers =====
+export interface AnnouncementContentBlock {
+    type: "paragraph" | "image";
+    text?: string;
+    imageUrl?: string;
+    caption?: string | null;
 }
 
-/** Returns one announcement, or null when the id does not exist. */
-export async function fetchAnnouncementById(id) {
-  const item = announcementsData.find((entry) => String(entry.id) === String(id));
-  return item ? toAnnouncement(item) : null;
+export interface AnnouncementItem {
+    id: number;
+    template: "standard";
+    title: string;
+    body: string;
+    imageUrl: string | null;
+    heroUrl: string | null;
+    isRead: boolean;
+    publishedAt: string;
+    categories: string[];
+    department: string | null;
+    content: AnnouncementContentBlock[];
+    // Raw API metadata
+    statusId: number;
+    statusName: string | null;
+    createdBy: number;
+    createdByName: string | null;
+    createdDate: string;
+    modifiedBy: number | null;
+    modifiedByName: string | null;
+    modifiedDate: string | null;
+    mainBannerUrl: string | null;
+    thumbnailUrl: string | null;
+    details: string | null;
+    publishedDate: string | null;
+    rawContents: AnnouncementContentDto[];
+}
+
+function mapContentsToBlocks(
+    contents: AnnouncementContentDto[] | null | undefined,
+    fallbackDetails: string | null,
+): AnnouncementContentBlock[] {
+    const activeBlocks = (contents ?? [])
+        .filter((c) => !isSoftDeletedStatus(c.statusName))
+        .sort((a, b) => a.order - b.order);
+
+    const blocks: AnnouncementContentBlock[] = [];
+
+    for (const block of activeBlocks) {
+        const kind = (block.type ?? "").trim().toLowerCase();
+        if (kind === "image") {
+            const imageUrl = resolveImageUrl(block.imageURL ?? block.imageUrl);
+            if (imageUrl) {
+                blocks.push({
+                    type: "image",
+                    imageUrl,
+                    caption: block.content?.trim() || null,
+                });
+            }
+        } else if (kind === "text") {
+            const text = block.content?.trim();
+            if (text) {
+                blocks.push({ type: "paragraph", text });
+            }
+        }
+    }
+
+    if (blocks.length === 0 && fallbackDetails?.trim()) {
+        blocks.push({ type: "paragraph", text: fallbackDetails.trim() });
+    }
+
+    return blocks;
+}
+
+function toAnnouncement(dto: AnnouncementDto, readIds: Set<string>): AnnouncementItem {
+    const thumbnailUrl = resolveImageUrl(dto.thumbnailUrl);
+    const mainBannerUrl = resolveImageUrl(dto.mainBannerUrl);
+    const publishedAt = dto.publishedDate ?? dto.createdDate;
+
+    return {
+        id: dto.id,
+        template: "standard",
+        title: dto.title,
+        body: dto.details ?? "",
+        imageUrl: thumbnailUrl ?? mainBannerUrl,
+        heroUrl: mainBannerUrl ?? thumbnailUrl,
+        isRead: readIds.has(String(dto.id)),
+        publishedAt,
+        categories: [],
+        department: dto.createdByName ?? null,
+        content: mapContentsToBlocks(dto.contents, dto.details),
+        statusId: dto.statusId,
+        statusName: dto.statusName,
+        createdBy: dto.createdBy,
+        createdByName: dto.createdByName,
+        createdDate: dto.createdDate,
+        modifiedBy: dto.modifiedBy,
+        modifiedByName: dto.modifiedByName,
+        modifiedDate: dto.modifiedDate,
+        mainBannerUrl: dto.mainBannerUrl,
+        thumbnailUrl: dto.thumbnailUrl,
+        details: dto.details,
+        publishedDate: dto.publishedDate,
+        rawContents: dto.contents ?? [],
+    };
+}
+
+// ===== Public API: Announcements =====
+export async function fetchAnnouncements(signal?: AbortSignal): Promise<AnnouncementItem[]> {
+    const items = await apiClient.get<AnnouncementDto[]>("/api/announcements", signal);
+    const readIds = getReadIds();
+
+    return (items ?? [])
+        .filter((item) => !isSoftDeletedStatus(item.statusName))
+        .sort((a, b) => {
+            const dateA = a.publishedDate ?? a.createdDate ?? "";
+            const dateB = b.publishedDate ?? b.createdDate ?? "";
+            return dateB.localeCompare(dateA);
+        })
+        .map((dto) => toAnnouncement(dto, readIds));
+}
+
+/** Returns one announcement with nested content blocks, or null when not found. */
+export async function fetchAnnouncementById(
+    id: string | number,
+    signal?: AbortSignal,
+): Promise<AnnouncementItem | null> {
+    const numericId = Number(id);
+    if (!Number.isInteger(numericId) || numericId <= 0) {
+        return null;
+    }
+
+    try {
+        const dto = await apiClient.get<AnnouncementDto>(
+            `/api/announcements/${numericId}`,
+            signal,
+        );
+        if (!dto || isSoftDeletedStatus(dto.statusName)) {
+            return null;
+        }
+        return toAnnouncement(dto, getReadIds());
+    } catch (err) {
+        if (err instanceof ApiError && err.status === 404) {
+            return null;
+        }
+        throw err;
+    }
 }
 
 /**
  * Latest announcements for the Home page (newest first, limited).
- * Reuses fetchAnnouncements so the sorting and image lookup live in one place.
  */
-export async function fetchLatestAnnouncements(limit = 3) {
-  const all = await fetchAnnouncements();
-  return all.slice(0, limit);
+export async function fetchLatestAnnouncements(
+    limit = 3,
+    signal?: AbortSignal,
+): Promise<AnnouncementItem[]> {
+    const all = await fetchAnnouncements(signal);
+    return all.slice(0, limit);
+}
+
+export async function createAnnouncement(
+    payload: UpsertAnnouncementRequest,
+): Promise<AnnouncementDto> {
+    return apiClient.post<AnnouncementDto>("/api/announcements", payload);
+}
+
+export async function updateAnnouncement(
+    id: number,
+    payload: UpsertAnnouncementRequest,
+): Promise<void> {
+    return apiClient.put<void>(`/api/announcements/${id}`, payload);
+}
+
+export async function softDeleteAnnouncement(id: number): Promise<void> {
+    return apiClient.patch<void>(`/api/announcements/${id}`);
+}
+
+// ===== Public API: Announcement Contents =====
+export async function fetchAnnouncementContents(
+    announcementId: number,
+    signal?: AbortSignal,
+): Promise<AnnouncementContentDto[]> {
+    const items = await apiClient.get<AnnouncementContentDto[]>(
+        `/api/announcementcontents/by-announcement/${announcementId}`,
+        signal,
+    );
+    return (items ?? [])
+        .filter((item) => !isSoftDeletedStatus(item.statusName))
+        .sort((a, b) => a.order - b.order);
+}
+
+export async function createAnnouncementContent(
+    payload: UpsertAnnouncementContentRequest,
+): Promise<AnnouncementContentDto> {
+    return apiClient.post<AnnouncementContentDto>("/api/announcementcontents", payload);
+}
+
+export async function updateAnnouncementContent(
+    id: number,
+    payload: UpsertAnnouncementContentRequest,
+): Promise<void> {
+    return apiClient.put<void>(`/api/announcementcontents/${id}`, payload);
+}
+
+export async function softDeleteAnnouncementContent(id: number): Promise<void> {
+    return apiClient.patch<void>(`/api/announcementcontents/${id}`);
 }
